@@ -21,6 +21,13 @@ export const industryPortfolio: Record<
   PortfolioItem[]
 > = {
   restaurants: [
+    { type: "image", src: "/portfolio/restaurants/restaurant-photo-15.jpg", orientation: "landscape" },
+    { type: "image", src: "/portfolio/restaurants/restaurant-photo-09.jpg", orientation: "landscape" },
+    { type: "image", src: "/portfolio/restaurants/restaurant-photo-10.jpg", orientation: "landscape" },
+    { type: "image", src: "/portfolio/restaurants/restaurant-photo-11.jpg", orientation: "portrait" },
+    { type: "image", src: "/portfolio/restaurants/restaurant-photo-12.jpg", orientation: "portrait" },
+    { type: "image", src: "/portfolio/restaurants/restaurant-photo-13.jpg", orientation: "portrait" },
+    { type: "image", src: "/portfolio/restaurants/restaurant-photo-14.jpg", orientation: "portrait" },
     {
       type: "video",
       src: "/portfolio/restaurants/restaurant-video-01.mp4",
