@@ -10,9 +10,9 @@ export type PortfolioItem = {
   poster?: string
   orientation?: "portrait" | "landscape"
   featured?: boolean
-  title: Record<Language, string>
-  description: Record<Language, string>
-  alt: Record<Language, string>
+  title?: Record<Language, string>
+  description?: Record<Language, string>
+  alt?: Record<Language, string>
 }
 
 // Optimized media is stored in public/portfolio/<industry>/.
