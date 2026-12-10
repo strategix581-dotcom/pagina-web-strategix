@@ -1,43 +1,13 @@
 "use client"
 
 import { localizedPath, packageMessage } from "@/lib/locales"
+import { monthlyRates, rateLabel } from "@/lib/pricing"
 
 import { useEffect, useState } from "react"
 import type { Language } from "@/components/LanguageProvider"
 
 type Sector = "food" | "beauty" | "nails"
-type Plan = {
-  name: string
-  price: string
-  reels: string
-  photos: string
-  designs: number
-  stories: string
-  ads: string
-  sessions?: string
-  optimized?: string
-}
-
-const sectorPlans: Record<Sector, Plan[]> = {
-  food: [
-    { name: "essential", price: "900", reels: "4-basic", photos: "15", designs: 1, stories: "3", ads: "optional", sessions: "1" },
-    { name: "growth", price: "1.300", reels: "3-basic-2-pro", photos: "20", designs: 2, stories: "4", ads: "optional", sessions: "up-to-2" },
-    { name: "pro", price: "1.750", reels: "2-basic-3-pro-1-cinematic", photos: "25", designs: 3, stories: "5", ads: "1", sessions: "up-to-2" },
-    { name: "premium", price: "2.300", reels: "2-basic-4-pro-2-cinematic", photos: "30", designs: 4, stories: "6-7", ads: "up-to-2", sessions: "up-to-3" },
-  ],
-  beauty: [
-    { name: "essential", price: "900", reels: "4-basic", photos: "5", designs: 4, stories: "3", ads: "optional", sessions: "1" },
-    { name: "growth", price: "1.300", reels: "3-basic-2-pro", photos: "6", designs: 6, stories: "4", ads: "optional", sessions: "up-to-2" },
-    { name: "pro", price: "1.750", reels: "2-basic-3-pro-1-cinematic", photos: "8", designs: 8, stories: "5", ads: "1", sessions: "up-to-2" },
-    { name: "premium", price: "2.300", reels: "2-basic-4-pro-2-cinematic", photos: "10", designs: 10, stories: "6-7", ads: "up-to-2", sessions: "up-to-3" },
-  ],
-  nails: [
-    { name: "essential", price: "900", reels: "4-basic", photos: "up-to-5", optimized: "up-to-8", designs: 4, stories: "3", ads: "optional" },
-    { name: "growth", price: "1.300", reels: "3-basic-2-pro", photos: "5", optimized: "up-to-10", designs: 6, stories: "4", ads: "optional" },
-    { name: "pro", price: "1.750", reels: "2-basic-3-pro-1-cinematic", photos: "5", optimized: "up-to-15", designs: 8, stories: "5", ads: "1" },
-    { name: "premium", price: "2.300", reels: "2-basic-4-pro-2-cinematic", photos: "8", optimized: "up-to-20", designs: 10, stories: "6-7", ads: "up-to-2" },
-  ],
-}
+const plans = ["essential", "growth", "pro", "premium"] as const
 
 const content = {
   ES: {
@@ -49,17 +19,11 @@ const content = {
     },
     names: { essential: "Esencial", growth: "Crecimiento", pro: "Pro", premium: "Premium" },
     month: "/ mes",
-    reels: { "4-basic": "4 reels básicos", "3-basic-2-pro": "3 reels básicos + 2 Pro", "2-basic-3-pro-1-cinematic": "2 básicos + 3 Pro + 1 cinemático", "2-basic-4-pro-2-cinematic": "2 básicos + 4 Pro + 2 cinemáticos" },
-    photos: (n: string) => n.startsWith("up-to-") ? `Hasta ${n.slice(6)} fotos profesionales` : `${n} fotos profesionales`,
-    optimized: (n: string) => `Hasta ${n.slice(6)} fotos del cliente optimizadas`,
-    designs: (n: number) => `${n} ${n === 1 ? "diseño promocional" : "diseños promocionales"}`,
-    stories: (n: string) => `${n} historias por semana`,
-    ads: { optional: "1 campaña Meta Ads opcional", "1": "1 campaña Meta Ads", "up-to-2": "Hasta 2 campañas Meta Ads" },
-    sessions: { "1": "1 sesión de contenido al mes", "up-to-2": "Hasta 2 sesiones de contenido", "up-to-3": "Hasta 3 sesiones de contenido" },
-    management: "Manejo de Instagram + Facebook",
+    scope: [["3 reels básicos", "10 fotos o 2 diseños", "4 historias de plantilla al mes", "1 sesión corta"], ["4 reels, hasta 2 Pro", "15 fotos o 4 diseños", "8 historias de plantilla al mes", "1 sesión de contenido"], ["6 reels, hasta 3 Pro", "20 fotos o 6 diseños", "12 historias de plantilla al mes", "Hasta 2 sesiones de contenido"], ["Hasta 8 reels, máximo 1 cinemático", "25 fotos o 8 diseños", "16 historias de plantilla al mes", "Hasta 2 sesiones de contenido"]],
+    management: "Programación en Instagram + Facebook",
     cta: "Consultar paquete",
     sectorDetails: "Ver servicios para este sector",
-    note: "El presupuesto publicitario se paga aparte. Contenido adicional y producciones especiales se cotizan por separado.",
+    note: "Tarifas para nuevas cotizaciones. La gestión de Meta Ads, la pauta y los extras se cotizan aparte. Los acuerdos vigentes se mantienen.",
   },
   EN: {
     sectors: { food: "Restaurants", beauty: "Beauty & aesthetics", nails: "Nail salons" },
@@ -70,17 +34,11 @@ const content = {
     },
     names: { essential: "Essential", growth: "Growth", pro: "Pro", premium: "Premium" },
     month: "/ month",
-    reels: { "4-basic": "4 basic reels", "3-basic-2-pro": "3 basic reels + 2 Pro", "2-basic-3-pro-1-cinematic": "2 basic + 3 Pro + 1 cinematic", "2-basic-4-pro-2-cinematic": "2 basic + 4 Pro + 2 cinematic" },
-    photos: (n: string) => n.startsWith("up-to-") ? `Up to ${n.slice(6)} professional photos` : `${n} professional photos`,
-    optimized: (n: string) => `Up to ${n.slice(6)} client photos optimized`,
-    designs: (n: number) => `${n} promotional ${n === 1 ? "design" : "designs"}`,
-    stories: (n: string) => `${n} stories per week`,
-    ads: { optional: "1 optional Meta Ads campaign", "1": "1 Meta Ads campaign", "up-to-2": "Up to 2 Meta Ads campaigns" },
-    sessions: { "1": "1 content session per month", "up-to-2": "Up to 2 content sessions", "up-to-3": "Up to 3 content sessions" },
-    management: "Instagram + Facebook management",
+    scope: [["3 basic reels", "10 photos or 2 designs", "4 template-based stories per month", "1 short session"], ["4 reels, up to 2 Pro", "15 photos or 4 designs", "8 template-based stories per month", "1 content session"], ["6 reels, up to 3 Pro", "20 photos or 6 designs", "12 template-based stories per month", "Up to 2 content sessions"], ["Up to 8 reels, maximum 1 cinematic", "25 photos or 8 designs", "16 template-based stories per month", "Up to 2 content sessions"]],
+    management: "Instagram + Facebook scheduling",
     cta: "Ask about this package",
     sectorDetails: "See services for this industry",
-    note: "Ad spend is separate. Extra content and special productions are quoted separately.",
+    note: "Rates for new quotes. Meta Ads management, ad spend and extras are quoted separately. Existing agreements stay in place.",
   },
   PAP: {
     sectors: { food: "Restorantnan", beauty: "Beleza i estétika", nails: "Salòn di uña" },
@@ -91,17 +49,11 @@ const content = {
     },
     names: { essential: "Esencial", growth: "Kresementu", pro: "Pro", premium: "Premium" },
     month: "/ luna",
-    reels: { "4-basic": "4 reels básiko", "3-basic-2-pro": "3 reels básiko + 2 Pro", "2-basic-3-pro-1-cinematic": "2 básiko + 3 Pro + 1 sinemátiko", "2-basic-4-pro-2-cinematic": "2 básiko + 4 Pro + 2 sinemátiko" },
-    photos: (n: string) => n.startsWith("up-to-") ? `Te ku ${n.slice(6)} potrèt profesional` : `${n} potrèt profesional`,
-    optimized: (n: string) => `Te ku ${n.slice(6)} potrèt di kliente optimisá`,
-    designs: (n: number) => `${n} diseño promosional`,
-    stories: (n: string) => `${n} stories pa siman`,
-    ads: { optional: "1 kampaña Meta Ads opshonal", "1": "1 kampaña Meta Ads", "up-to-2": "Te ku 2 kampaña Meta Ads" },
-    sessions: { "1": "1 seshon di kontenido pa luna", "up-to-2": "Te ku 2 seshon di kontenido", "up-to-3": "Te ku 3 seshon di kontenido" },
-    management: "Maneho di Instagram + Facebook",
+    scope: [["3 reels básiko", "10 potrèt òf 2 diseño", "4 story ku plantilla pa luna", "1 seshon kòrtiku"], ["4 reels, te ku 2 Pro", "15 potrèt òf 4 diseño", "8 story ku plantilla pa luna", "1 seshon di kontenido"], ["6 reels, te ku 3 Pro", "20 potrèt òf 6 diseño", "12 story ku plantilla pa luna", "Te ku 2 seshon di kontenido"], ["Te ku 8 reels, máksimo 1 sinemátiko", "25 potrèt òf 8 diseño", "16 story ku plantilla pa luna", "Te ku 2 seshon di kontenido"]],
+    management: "Programashon na Instagram + Facebook",
     cta: "Pidi informashon di pakete",
     sectorDetails: "Mira servisionan pa e sektór aki",
-    note: "Presupuesto di anunsio ta aparte. Kontenido adishonal i produkshon spesial ta risibí kotisashon aparte.",
+    note: "Preis pa kotisashon nobo. Maneho di Meta Ads, presupuesto di anunsio i ekstranan ta aparte. Palabranan eksistente ta keda na vigor.",
   },
 } as const
 
@@ -118,7 +70,6 @@ export default function PackageComparison({ language }: { language: Language }) 
     }
   }, [])
   const t = content[language]
-  const plans = sectorPlans[sector]
 
   return <>
     <div className="sector-tabs" role="group" aria-label="Sector">
@@ -127,21 +78,12 @@ export default function PackageComparison({ language }: { language: Language }) 
     <p className="sector-intro">{t.intros[sector]}</p>
     {sector !== "nails" && <a className="sector-detail-link" href={localizedPath(sector === "food" ? "/restaurants" : "/beauty", language)}>{t.sectorDetails} →</a>}
     <div className="package-grid">
-      {plans.map(plan => {
-        const name = t.names[plan.name as keyof typeof t.names]
-        const details = [
-          t.reels[plan.reels as keyof typeof t.reels],
-          t.photos(plan.photos),
-          ...(plan.optimized ? [t.optimized(plan.optimized)] : []),
-          t.designs(plan.designs),
-          t.stories(plan.stories),
-          t.management,
-          t.ads[plan.ads as keyof typeof t.ads],
-          ...(plan.sessions ? [t.sessions[plan.sessions as keyof typeof t.sessions]] : []),
-        ]
-        return <article className={`package-card ${plan.name === "pro" ? "featured" : ""}`} key={plan.name}>
+      {plans.map((plan, index) => {
+        const name = t.names[plan]
+        const details = [...t.scope[index], t.management]
+        return <article className={`package-card ${plan === "pro" ? "featured" : ""}`} key={plan}>
           <h3>{name}</h3>
-          <div className="package-price"><span>XCG</span><strong>{plan.price}</strong><small>{t.month}</small></div>
+          <div className="package-price"><span>XCG</span><strong>{rateLabel(monthlyRates[plan], language)}</strong><small>{t.month}</small></div>
           <ul className="package-inclusions">{details.map(item => <li key={item}>{item}</li>)}</ul>
           <a href={`${whatsapp}?text=${encodeURIComponent(packageMessage(language, name, t.sectors[sector]))}`} target="_blank" rel="noopener noreferrer">{t.cta} <span aria-hidden="true">↗</span></a>
         </article>

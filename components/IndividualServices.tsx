@@ -1,83 +1,42 @@
-import { serviceMessage } from "@/lib/locales"
-import type { Language } from "@/components/LanguageProvider"
+import { localizedPath, serviceMessage } from "@/lib/locales"
+import { rateLabel, serviceCatalog } from "@/lib/pricing"
+import type { Language } from "@/lib/locales"
 
 const whatsapp = "https://wa.me/59996931075"
 
 const copy = {
   ES: {
-    label: "SERVICIOS INDIVIDUALES",
-    title: "¿Solo necesitas fotos o un video?",
-    intro: "No necesitas contratar un paquete mensual. Elige una sesión o una pieza concreta y sabrás qué recibes antes de empezar.",
+    label: "TARIFARIO",
+    title: "Servicios y precios por proyecto.",
+    intro: "Precios base en XCG para nuevas cotizaciones. No necesitas contratar un paquete mensual.",
     cta: "Consultar este servicio",
-    note: "Los precios están en XCG. Las producciones personalizadas y campañas especiales se cotizan según el alcance.",
-    groups: [
-      { title: "Fotografía profesional", description: "Para menús, productos, espacios, servicios y campañas.", items: [
-        ["Sesión Content", "350", "15 fotos profesionales editadas"],
-        ["Sesión de Marca", "550", "25 fotos profesionales editadas"],
-        ["Campaña Fotográfica", "800", "30–40 fotos + dirección creativa"],
-        ["Producto Mini", "400", "Hasta 5 productos · 10–15 fotos"],
-      ] },
-      { title: "Producción de video", description: "Una pieza individual para redes, lanzamientos o publicidad.", items: [
-        ["Reel Básico", "200", "15–30 seg · edición limpia y textos sencillos"],
-        ["Reel Pro", "275", "20–45 seg · storytelling, subtítulos y diseño sonoro"],
-        ["Reel Cinemático", "450", "Producción premium y postproducción avanzada"],
-        ["Reel Comercial", "Desde 650", "Concepto y producción para campañas"],
-      ] },
-    ],
+    full: "Ver todos los servicios y precios",
+    month: "/ mes",
+    note: "El precio final depende del alcance. La pauta, el alojamiento web, las licencias y los extras se cotizan por separado; los impuestos aplicables se indican en la propuesta. Los acuerdos vigentes se mantienen.",
   },
   EN: {
-    label: "INDIVIDUAL SERVICES",
-    title: "Only need photos or one video?",
-    intro: "You do not need a monthly package. Choose one session or a specific deliverable and know what you will receive before we start.",
+    label: "RATE CARD",
+    title: "Services and project pricing.",
+    intro: "Starting prices in XCG for new quotes. No monthly package is required.",
     cta: "Ask about this service",
-    note: "Prices are in XCG. Custom productions and special campaigns are quoted by scope.",
-    groups: [
-      { title: "Professional photography", description: "For menus, products, spaces, services and campaigns.", items: [
-        ["Content Session", "350", "15 professionally edited photos"],
-        ["Brand Session", "550", "25 professionally edited photos"],
-        ["Campaign Session", "800", "30–40 photos + creative direction"],
-        ["Product Mini", "400", "Up to 5 products · 10–15 photos"],
-      ] },
-      { title: "Video production", description: "One deliverable for social media, launches or advertising.", items: [
-        ["Basic Reel", "200", "15–30 sec · clean edit and simple text"],
-        ["Pro Reel", "275", "20–45 sec · storytelling, captions and sound design"],
-        ["Cinematic Reel", "450", "Premium production and advanced post-production"],
-        ["Commercial Reel", "From 650", "Concept and production for campaigns"],
-      ] },
-    ],
+    full: "See all services and prices",
+    month: "/ month",
+    note: "Final pricing depends on scope. Ad spend, hosting, licenses and extras are quoted separately; applicable taxes are shown in the proposal. Existing agreements stay in place.",
   },
   PAP: {
-    label: "SERVISIONAN INDIVIDUAL",
-    title: "Bo tin mester solamente foto òf un video?",
-    intro: "Bo no tin mester di un pakete mensual. Skohe un seshon òf un piesa spesífiko i sa kiko bo ta risibí promé ku nos kuminsá.",
+    label: "LISTA DI PREIS",
+    title: "Servisionan i preis pa proyekto.",
+    intro: "Preis básiko den XCG pa kotisashon nobo. Bo no mester kontratá un pakete mensual.",
     cta: "Pidi informashon",
-    note: "Preisnan ta den XCG. Produkshon personalisá i kampañanan spesial ta haña kotisashon segun e proyekto.",
-    groups: [
-      { title: "Fotografia profesional", description: "Pa menú, produkto, espasio, servisio i kampaña.", items: [
-        ["Seshon Content", "350", "15 foto profesional editá"],
-        ["Seshon di Marka", "550", "25 foto profesional editá"],
-        ["Seshon di Kampaña", "800", "30–40 foto + direkshon kreativo"],
-        ["Produkto Mini", "400", "Te ku 5 produkto · 10–15 foto"],
-      ] },
-      { title: "Produkshon di video", description: "Un piesa pa red sosial, lansamentu òf publikidat.", items: [
-        ["Reel Básiko", "200", "15–30 seg · edishon limpi i teksto simpel"],
-        ["Reel Pro", "275", "20–45 seg · storytelling, subtítulo i diseño di zonido"],
-        ["Reel Sinemátiko", "450", "Produkshon premium i postprodukshon avansá"],
-        ["Reel Komersial", "For di 650", "Konsepto i produkshon pa kampaña"],
-      ] },
-    ],
+    full: "Mira tur servisio i preis",
+    month: "/ luna",
+    note: "E preis final ta dependé di e trabou. Presupuesto di anunsio, hosting, lisensia i ekstranan ta aparte; e proposishon ta indiká impuesto aplikabel. Palabranan eksistente ta keda na vigor.",
   },
-} satisfies Record<Language, {
-  label: string
-  title: string
-  intro: string
-  cta: string
-  note: string
-  groups: { title: string; description: string; items: string[][] }[]
-}>
+} as const
 
 export default function IndividualServices({ language, mode = "home" }: { language: Language; mode?: "home" | "industry" }) {
   const t = copy[language]
+  const groups = mode === "industry" ? serviceCatalog.slice(0, 2) : serviceCatalog
   const content = (
     <div className="individual-services-content">
       <div className="individual-services-heading">
@@ -86,22 +45,36 @@ export default function IndividualServices({ language, mode = "home" }: { langua
         <p>{t.intro}</p>
       </div>
       <div className="individual-services-grid">
-        {t.groups.map((group) => (
-          <article className="individual-service-group" key={group.title}>
-            <div className="individual-service-group-heading"><h3>{group.title}</h3><p>{group.description}</p></div>
-            <div className="individual-service-list">
-              {group.items.map(([name, price, detail]) => (
-                <div className="individual-service-row" key={name}>
-                  <div><strong>{name}</strong><small>{detail}</small></div>
-                  <span><b>XCG</b> {price}</span>
-                </div>
-              ))}
-            </div>
-            <a href={`${whatsapp}?text=${encodeURIComponent(serviceMessage(language, group.title))}`} target="_blank" rel="noopener noreferrer">{t.cta} ↗</a>
-          </article>
-        ))}
+        {groups.map(group => {
+          const title = group.titles[language]
+          const items = (
+            <>
+              <dl className="individual-service-list">
+                {group.items.map(item => (
+                  <div className="individual-service-row" key={item.names[language]}>
+                    <dt><strong>{item.names[language]}</strong>{item.details && <small>{item.details[language]}</small>}</dt>
+                    <dd><b>XCG</b> {rateLabel(item, language)}{item.monthly && <small>{t.month}</small>}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a className="price-service-cta" href={whatsapp + "?text=" + encodeURIComponent(serviceMessage(language, title))} target="_blank" rel="noopener noreferrer">{t.cta} ↗</a>
+            </>
+          )
+          return group.id === "photo" || group.id === "video" ? (
+            <article className="individual-service-group" key={group.id}>
+              <div className="individual-service-group-heading"><h3>{title}</h3></div>
+              {items}
+            </article>
+          ) : (
+            <details className="individual-service-group price-disclosure" key={group.id}>
+              <summary><h3>{title}</h3></summary>
+              {items}
+            </details>
+          )
+        })}
       </div>
       <p className="individual-services-note">{t.note}</p>
+      {mode === "industry" && <a className="sector-detail-link" href={localizedPath("/#individual-services", language)}>{t.full} →</a>}
     </div>
   )
 

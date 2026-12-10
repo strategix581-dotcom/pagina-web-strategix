@@ -900,28 +900,28 @@ const content: Record<Language, Record<NeedKey, NeedContent>> = {
 
 const priceByNeed: Record<Language, Record<NeedKey, string>> = {
   ES: {
-    "more-customers": "Paquetes desde 900 XCG/mes · estrategia según necesidades",
-    "better-content": "Reels desde 200 XCG · fotos desde 350 XCG",
-    "social-media": "Paquetes mensuales desde 900 XCG",
+    "more-customers": "Paquetes desde 1.100 XCG/mes · estrategia según necesidades",
+    "better-content": "Reels grabados desde 275 XCG · fotos desde 400 XCG",
+    "social-media": "Paquetes mensuales desde 1.100 XCG",
     advertising: "Precio según campaña · inversión publicitaria aparte",
-    website: "Landing 1.000–1.500 XCG · web 1.800–2.500 XCG",
-    "online-bookings": "Web + reservas 2.500–3.500 XCG · automatizaciones a medida",
+    website: "Landing 1.200–1.600 XCG · web 2.000–3.000 XCG",
+    "online-bookings": "Web + integración de reservas 2.800–3.800 XCG · automatizaciones a medida",
   },
   EN: {
-    "more-customers": "Packages from XCG 900/month · strategy based on your needs",
-    "better-content": "Reels from XCG 200 · photos from XCG 350",
-    "social-media": "Monthly packages from XCG 900",
+    "more-customers": "Packages from XCG 1,100/month · strategy based on your needs",
+    "better-content": "Filmed reels from XCG 275 · photos from XCG 400",
+    "social-media": "Monthly packages from XCG 1,100",
     advertising: "Quoted by campaign · ad spend is separate",
-    website: "Landing page XCG 1,000–1,500 · website XCG 1,800–2,500",
-    "online-bookings": "Website + booking XCG 2,500–3,500 · custom automation",
+    website: "Landing page XCG 1,200–1,600 · website XCG 2,000–3,000",
+    "online-bookings": "Website + booking integration XCG 2,800–3,800 · custom automation",
   },
   PAP: {
-    "more-customers": "Paketnan for di 900 XCG/luna · strategia segun bo nesesidat",
-    "better-content": "Reels for di 200 XCG · foto for di 350 XCG",
-    "social-media": "Paketnan mensual for di 900 XCG",
+    "more-customers": "Paketnan for di 1.100 XCG/luna · strategia segun bo nesesidat",
+    "better-content": "Reels grabá for di 275 XCG · foto for di 400 XCG",
+    "social-media": "Paketnan mensual for di 1.100 XCG",
     advertising: "Preis segun kampaña · presupuesto di anunsio aparte",
-    website: "Landing 1.000–1.500 XCG · website 1.800–2.500 XCG",
-    "online-bookings": "Website + reserva 2.500–3.500 XCG · automashon personalisá",
+    website: "Landing 1.200–1.600 XCG · website 2.000–3.000 XCG",
+    "online-bookings": "Website + integrashon di reservashon 2.800–3.800 XCG · automashon personalisá",
   },
 }
 

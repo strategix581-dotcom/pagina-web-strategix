@@ -51,7 +51,7 @@ const content: Record<
       ctaText:
         "Tell us about your restaurant, what you want to improve and where you feel stuck. We'll take it from there.",
       back: "Back to Strategix",
-      priceNote: "Content packages from XCG 900/month · see prices",
+      priceNote: "Content packages from XCG 1,100/month · see prices",
     },
 
     ES: {
@@ -77,7 +77,7 @@ const content: Record<
       ctaText:
         "Cuéntanos sobre tu restaurante, qué quieres mejorar y qué sientes que no está funcionando. Nosotros nos encargamos del resto.",
       back: "Volver a Strategix",
-      priceNote: "Paquetes de contenido desde 900 XCG/mes · ver precios",
+      priceNote: "Paquetes de contenido desde 1.100 XCG/mes · ver precios",
     },
 
     PAP: {
@@ -103,7 +103,7 @@ const content: Record<
       ctaText:
         "Konta nos tokante bo restorant, kiko bo ke mehorá i unda bo ta sinti ku bo tin problema. Nos lo yuda bo ku e siguiente paso.",
       back: "Bai bek na Strategix",
-      priceNote: "Paketnan di kontenido for di 900 XCG/luna · mira preisnan",
+      priceNote: "Paketnan di kontenido for di 1.100 XCG/luna · mira preisnan",
     },
   },
 
@@ -130,7 +130,7 @@ const content: Record<
       ctaText:
         "Tell us about your beauty business and what you want more of: visibility, bookings, clients or all three.",
       back: "Back to Strategix",
-      priceNote: "Content packages from XCG 900/month · see prices",
+      priceNote: "Content packages from XCG 1,100/month · see prices",
     },
 
     ES: {
@@ -155,7 +155,7 @@ const content: Record<
       ctaText:
         "Cuéntanos sobre tu negocio de beauty y qué quieres conseguir: más visibilidad, más reservas, más clientes o las tres.",
       back: "Volver a Strategix",
-      priceNote: "Paquetes de contenido desde 900 XCG/mes · ver precios",
+      priceNote: "Paquetes de contenido desde 1.100 XCG/mes · ver precios",
     },
 
     PAP: {
@@ -180,7 +180,7 @@ const content: Record<
       ctaText:
         "Konta nos tokante bo negoshi di beauty i kiko bo ke mas: visibilidat, reservashon, kliente òf tur tres.",
       back: "Bai bek na Strategix",
-      priceNote: "Paketnan di kontenido for di 900 XCG/luna · mira preisnan",
+      priceNote: "Paketnan di kontenido for di 1.100 XCG/luna · mira preisnan",
     },
   },
 
@@ -394,7 +394,7 @@ const questions: Record<"restaurants" | "beauty", Record<Language, IndustryQuest
     ES: [
       {
         question: "¿Cuánto cuesta crear contenido para un restaurante en Curaçao?",
-        answer: "El paquete Esencial cuesta 900 XCG al mes e incluye 4 Reels básicos, 15 fotos profesionales, 1 diseño promocional, 3 historias por semana, manejo de Instagram y Facebook y 1 sesión de contenido al mes. Hay otros paquetes según la cantidad y el tipo de contenido que necesites.",
+        answer: "El paquete Esencial para nuevas cotizaciones cuesta 1.100–1.250 XCG al mes: 3 reels básicos, 10 fotos o 2 diseños, 4 historias de plantilla al mes, una sesión corta y programación en Instagram y Facebook. Meta Ads se cotiza aparte.",
         link: "Comparar paquetes para restaurantes",
         href: "/?sector=food#packages",
       },
@@ -406,7 +406,7 @@ const questions: Record<"restaurants" | "beauty", Record<Language, IndustryQuest
       },
       {
         question: "¿También pueden crear una web con reservas para mi restaurante?",
-        answer: "Sí. Podemos diseñar una web que muestre tu menú y facilite las reservas. La web y el sistema de reservas se presupuestan según las funciones necesarias; el rango de referencia para web con reservas es de 2.500 a 3.500 XCG.",
+        answer: "Sí. Podemos diseñar una web que muestre tu menú y facilite las reservas. La web y el sistema de reservas se presupuestan según las funciones necesarias; el rango de referencia para web con reservas es de 2.800 a 3.800 XCG.",
         link: "Cómo funcionan las reservas online",
         href: "/needs/online-bookings",
       },
@@ -414,7 +414,7 @@ const questions: Record<"restaurants" | "beauty", Record<Language, IndustryQuest
     EN: [
       {
         question: "How much does restaurant content cost in Curaçao?",
-        answer: "The Essential package costs XCG 900 per month and includes 4 basic Reels, 15 professional photos, 1 promotional design, 3 stories per week, Instagram and Facebook management, and 1 monthly content session. Other packages cover different content needs.",
+        answer: "The Essential package for new quotes is XCG 1,100–1,250 per month: 3 basic reels, 10 photos or 2 designs, 4 template-based stories per month, one short session and Instagram and Facebook scheduling. Meta Ads is quoted separately.",
         link: "Compare restaurant packages",
         href: "/?sector=food#packages",
       },
@@ -426,7 +426,7 @@ const questions: Record<"restaurants" | "beauty", Record<Language, IndustryQuest
       },
       {
         question: "Can you build a restaurant website with reservations?",
-        answer: "Yes. We can create a site that presents your menu and makes it easier to book. Website and booking features depend on your needs; a website with bookings has a reference range of XCG 2,500–3,500.",
+        answer: "Yes. We can create a site that presents your menu and makes it easier to book. Website and booking features depend on your needs; a website with bookings has a reference range of XCG 2,800–3,800.",
         link: "Explore online bookings",
         href: "/needs/online-bookings",
       },
@@ -434,7 +434,7 @@ const questions: Record<"restaurants" | "beauty", Record<Language, IndustryQuest
     PAP: [
       {
         question: "Kuantu kontenido pa un restorant na Kòrsou ta kosta?",
-        answer: "E pakete Esencial ta kosta 900 XCG pa luna i ta inkluí 4 Reel básiko, 15 potrèt profesional, 1 diseño promosional, 3 story pa siman, maneho di Instagram i Facebook i 1 seshon di kontenido pa luna. Tin otro pakete segun kuantu kontenido bo mester.",
+        answer: "E pakete Esencial pa kotisashon nobo ta 1.100–1.250 XCG pa luna: 3 reels básiko, 10 potrèt òf 2 diseño, 4 story ku plantilla pa luna, un seshon kòrtiku i programashon na Instagram i Facebook. Meta Ads ta aparte.",
         link: "Kompará paketnan pa restorant",
         href: "/?sector=food#packages",
       },
@@ -446,7 +446,7 @@ const questions: Record<"restaurants" | "beauty", Record<Language, IndustryQuest
       },
       {
         question: "Boso por traha un website ku reservashon pa mi restorant?",
-        answer: "Sí. Nos por traha un website pa mustra bo menú i fasilitá reservashon. E funshonnan ta dependé di bo nesesidat; un website ku reservashon tin un rango di referensia di 2.500–3.500 XCG.",
+        answer: "Sí. Nos por traha un website pa mustra bo menú i fasilitá reservashon. E funshonnan ta dependé di bo nesesidat; un website ku reservashon tin un rango di referensia di 2.800–3.800 XCG.",
         link: "Mira reservashon online",
         href: "/needs/online-bookings",
       },
@@ -456,13 +456,13 @@ const questions: Record<"restaurants" | "beauty", Record<Language, IndustryQuest
     ES: [
       {
         question: "¿Cuánto cuesta el contenido para un salón de belleza en Curaçao?",
-        answer: "El paquete Esencial cuesta 900 XCG al mes e incluye 4 Reels básicos, 5 fotos profesionales, 4 diseños promocionales, 3 historias por semana, manejo de Instagram y Facebook y 1 sesión de contenido al mes. También hay paquetes para salones de uñas con entregables diferentes.",
+        answer: "El paquete Esencial para nuevas cotizaciones cuesta 1.100–1.250 XCG al mes: 3 reels básicos, 10 fotos o 2 diseños, 4 historias de plantilla al mes, una sesión corta y programación en Instagram y Facebook. Meta Ads se cotiza aparte.",
         link: "Comparar paquetes de belleza y uñas",
         href: "/?sector=beauty#packages",
       },
       {
         question: "¿Pueden ayudarme a recibir citas sin responder cada mensaje a mano?",
-        answer: "Sí. Podemos crear una web con un proceso de reservas adaptado a tus servicios y horarios. El rango de referencia para web con reservas es de 2.500 a 3.500 XCG; las funciones concretas se definen antes de darte el precio final.",
+        answer: "Sí. Podemos crear una web con un proceso de reservas adaptado a tus servicios y horarios. El rango de referencia para web con reservas es de 2.800 a 3.800 XCG; las funciones concretas se definen antes de darte el precio final.",
         link: "Ver sistemas de reservas",
         href: "/needs/online-bookings",
       },
@@ -476,13 +476,13 @@ const questions: Record<"restaurants" | "beauty", Record<Language, IndustryQuest
     EN: [
       {
         question: "How much does content for a beauty salon cost in Curaçao?",
-        answer: "The Essential package costs XCG 900 per month and includes 4 basic Reels, 5 professional photos, 4 promotional designs, 3 stories per week, Instagram and Facebook management, and 1 monthly content session. Nail salons have separate package details.",
+        answer: "The Essential package for new quotes is XCG 1,100–1,250 per month: 3 basic reels, 10 photos or 2 designs, 4 template-based stories per month, one short session and Instagram and Facebook scheduling. Meta Ads is quoted separately.",
         link: "Compare beauty and nail packages",
         href: "/?sector=beauty#packages",
       },
       {
         question: "Can clients book without sending me a message?",
-        answer: "Yes. We can build a website with a booking process adapted to your services and schedule. The reference range for a website with bookings is XCG 2,500–3,500; the final price depends on the features you need.",
+        answer: "Yes. We can build a website with a booking process adapted to your services and schedule. The reference range for a website with bookings is XCG 2,800–3,800; the final price depends on the features you need.",
         link: "Explore booking systems",
         href: "/needs/online-bookings",
       },
@@ -496,13 +496,13 @@ const questions: Record<"restaurants" | "beauty", Record<Language, IndustryQuest
     PAP: [
       {
         question: "Kuantu kontenido pa un salon di belleza na Kòrsou ta kosta?",
-        answer: "E pakete Esencial ta kosta 900 XCG pa luna i ta inkluí 4 Reel básiko, 5 potrèt profesional, 4 diseño promosional, 3 story pa siman, maneho di Instagram i Facebook i 1 seshon di kontenido pa luna. Salon di uña tin paketnan ku otro entregabelnan.",
+        answer: "E pakete Esencial pa kotisashon nobo ta 1.100–1.250 XCG pa luna: 3 reels básiko, 10 potrèt òf 2 diseño, 4 story ku plantilla pa luna, un seshon kòrtiku i programashon na Instagram i Facebook. Meta Ads ta aparte.",
         link: "Kompará paketnan di belleza i uña",
         href: "/?sector=beauty#packages",
       },
       {
         question: "Mi klientenan por reserva sin manda mi un mensahe?",
-        answer: "Sí. Nos por traha un website ku un proseso di reservashon adaptá na bo servisionan i orario. E rango di referensia pa website ku reservashon ta 2.500–3.500 XCG; e preis final ta dependé di e funshonnan nesesario.",
+        answer: "Sí. Nos por traha un website ku un proseso di reservashon adaptá na bo servisionan i orario. E rango di referensia pa website ku reservashon ta 2.800–3.800 XCG; e preis final ta dependé di e funshonnan nesesario.",
         link: "Mira sistemanan di reservashon",
         href: "/needs/online-bookings",
       },

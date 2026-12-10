@@ -25,10 +25,10 @@ const copy = {
     servicesTitle: "Todo claro desde el principio.",
     servicesIntro: "Elige lo que necesitas. Podemos trabajar por servicio, con un paquete mensual o con una solución personalizada.",
     services: [
-      ["Contenido audiovisual", "Reels, fotografía profesional y piezas gráficas para mostrar tu negocio.", "Reels desde 200 XCG · Fotos desde 350 XCG"],
-      ["Redes sociales y anuncios", "Planificación, publicaciones y campañas en Meta para llegar a más clientes.", "Paquetes desde 900 XCG/mes"],
-      ["Diseño web", "Páginas rápidas y claras que presentan tu oferta y facilitan el contacto.", "Landing 1.000–1.500 XCG · Web 1.800–2.500 XCG"],
-      ["Reservas y automatizaciones", "Sistemas de citas, formularios y flujos que ahorran tiempo a tu equipo.", "Web + reservas 2.500–3.500 XCG · Automatizaciones a medida"],
+      ["Contenido audiovisual", "Reels, fotografía profesional y piezas gráficas para mostrar tu negocio.", "Reels grabados desde 275 XCG · Fotos desde 400 XCG"],
+      ["Redes sociales y anuncios", "Planificación, publicaciones y campañas en Meta para llegar a más clientes.", "Paquetes desde 1.100 XCG/mes"],
+      ["Diseño web", "Páginas rápidas y claras que presentan tu oferta y facilitan el contacto.", "Landing 1.200–1.600 XCG · Web 2.000–3.000 XCG"],
+      ["Reservas y automatizaciones", "Sistemas de citas, formularios y flujos que ahorran tiempo a tu equipo.", "Web + integración de reservas 2.800–3.800 XCG · Automatizaciones a medida"],
     ],
     portfolioLabel: "PORTAFOLIO",
     portfolioTitle: "Mira el trabajo antes de elegir.",
@@ -41,14 +41,7 @@ const copy = {
     packagesLabel: "PAQUETES MENSUALES",
     packagesTitle: "Precios visibles. Alcance claro.",
     packagesIntro: "Elige tu sector y compara qué incluye cada paquete antes de contactarnos.",
-    month: "/ mes",
-    packages: [
-      ["Essential", "900", "Para mantener una presencia activa.", "4 reels · 1 sesión de contenido · gestión de Instagram y Facebook"],
-      ["Growth", "1.300", "Para publicar con más fuerza y constancia.", "5 reels · 1–2 sesiones · más contenido y diseños"],
-      ["Pro", "1.750", "Para crecer con producción y estrategia.", "6 reels, incluido 1 cinematográfico · hasta 2 sesiones · 1 campaña Meta Ads"],
-      ["Premium", "2.300", "Para una presencia creativa completa.", "8 reels, incluidos 2 cinematográficos · hasta 3 sesiones · hasta 2 campañas Meta Ads"],
-    ],
-    packageNote: "Las fotos, stories y diseños incluidos varían según el sector: restaurantes, belleza o uñas. El presupuesto de anuncios se paga aparte. Antes de empezar te enviamos el detalle exacto del paquete.",
+    fullPrices: "Ver tarifario completo",
     customLabel: "PROYECTOS A MEDIDA",
     customTitle: "¿Necesitas una web o un sistema específico?",
     customBody: "Las webs y reservas tienen rangos de precios visibles arriba. Menús digitales, pedidos, integraciones y automatizaciones se cotizan según las funciones necesarias. Siempre recibirás el precio final antes de empezar.",
@@ -72,10 +65,10 @@ const copy = {
     servicesTitle: "Clear from the start.",
     servicesIntro: "Choose what you need: a single service, a monthly package or a custom solution.",
     services: [
-      ["Photo & video content", "Reels, professional photography and design that show your business at its best.", "Reels from XCG 200 · Photos from XCG 350"],
-      ["Social media & ads", "Planning, publishing and Meta campaigns to reach more customers.", "Packages from XCG 900/month"],
-      ["Website design", "Fast, clear websites that explain your offer and make contact easy.", "Landing XCG 1,000–1,500 · Website XCG 1,800–2,500"],
-      ["Bookings & automation", "Booking systems, forms and workflows that save your team time.", "Website + booking XCG 2,500–3,500 · Custom automation"],
+      ["Photo & video content", "Reels, professional photography and design that show your business at its best.", "Filmed reels from XCG 275 · Photos from XCG 400"],
+      ["Social media & ads", "Planning, publishing and Meta campaigns to reach more customers.", "Packages from XCG 1,100/month"],
+      ["Website design", "Fast, clear websites that explain your offer and make contact easy.", "Landing XCG 1,200–1,600 · Website XCG 2,000–3,000"],
+      ["Bookings & automation", "Booking systems, forms and workflows that save your team time.", "Website + booking integration XCG 2,800–3,800 · Custom automation"],
     ],
     portfolioLabel: "PORTFOLIO",
     portfolioTitle: "See the work before you choose.",
@@ -88,14 +81,7 @@ const copy = {
     packagesLabel: "MONTHLY PACKAGES",
     packagesTitle: "Visible prices. Clear scope.",
     packagesIntro: "Choose your industry and compare exactly what each package includes.",
-    month: "/ month",
-    packages: [
-      ["Essential", "900", "Keep your business visible.", "4 reels · 1 content session · Instagram and Facebook management"],
-      ["Growth", "1,300", "Publish more consistently.", "5 reels · 1–2 sessions · more content and designs"],
-      ["Pro", "1,750", "Grow with stronger production and strategy.", "6 reels, including 1 cinematic · up to 2 sessions · 1 Meta Ads campaign"],
-      ["Premium", "2,300", "A complete creative presence.", "8 reels, including 2 cinematic · up to 3 sessions · up to 2 Meta Ads campaigns"],
-    ],
-    packageNote: "Included photos, stories and designs vary by industry: restaurants, beauty or nails. Ad spend is separate. We send the exact package scope before work starts.",
+    fullPrices: "See the full rate card",
     customLabel: "CUSTOM PROJECTS",
     customTitle: "Need a website or a specific system?",
     customBody: "Website and booking price ranges are shown above. Digital menus, online orders, integrations and automation are quoted by scope. You receive a final price before work starts.",
@@ -119,10 +105,10 @@ const copy = {
     servicesTitle: "Tur kos kla for di kuminsamentu.",
     servicesIntro: "Skohe loke bo tin mester: un servisio, un pakete mensual òf un solushon personalisá.",
     services: [
-      ["Kontenido audiovisual", "Reels, potrèt profesional i diseño pa mustra bo negoshi.", "Reels for di 200 XCG · Foto for di 350 XCG"],
-      ["Rednan sosial i anunsio", "Planifikashon, publikashon i kampañanan di Meta pa yega mas kliente.", "Paketnan for di 900 XCG/luna"],
-      ["Diseño di website", "Páginanan lihé i kla ku ta presentá bo oferta i hasi kontakto fásil.", "Landing 1.000–1.500 XCG · Website 1.800–2.500 XCG"],
-      ["Reservashon i automashon", "Sistema di sita, formulario i proseso ku ta spar tempu.", "Website + reservashon 2.500–3.500 XCG · Automashon personalisá"],
+      ["Kontenido audiovisual", "Reels, potrèt profesional i diseño pa mustra bo negoshi.", "Reels grabá for di 275 XCG · Foto for di 400 XCG"],
+      ["Rednan sosial i anunsio", "Planifikashon, publikashon i kampañanan di Meta pa yega mas kliente.", "Paketnan for di 1.100 XCG/luna"],
+      ["Diseño di website", "Páginanan lihé i kla ku ta presentá bo oferta i hasi kontakto fásil.", "Landing 1.200–1.600 XCG · Website 2.000–3.000 XCG"],
+      ["Reservashon i automashon", "Sistema di sita, formulario i proseso ku ta spar tempu.", "Website + integrashon di reservashon 2.800–3.800 XCG · Automashon personalisá"],
     ],
     portfolioLabel: "PORTAFOLIO",
     portfolioTitle: "Mira e trabou promé ku bo skohe.",
@@ -135,14 +121,7 @@ const copy = {
     packagesLabel: "PAKETNAN MENSUAL",
     packagesTitle: "Preisnan visibel. Kontenido kla.",
     packagesIntro: "Skohe bo sektór i kompará kiko kada pakete ta inkluí.",
-    month: "/ luna",
-    packages: [
-      ["Essential", "900", "Pa mantené bo negoshi visibel.", "4 reels · 1 seshon di kontenido · maneho di Instagram i Facebook"],
-      ["Growth", "1.300", "Pa publiká ku mas konstansia.", "5 reels · 1–2 seshon · mas kontenido i diseño"],
-      ["Pro", "1.750", "Pa krese ku mihó produkshon i strategia.", "6 reels, inkluí 1 sinemátiko · te ku 2 seshon · 1 kampaña Meta Ads"],
-      ["Premium", "2.300", "Un presensia kreativo kompleto.", "8 reels, inkluí 2 sinemátiko · te ku 3 seshon · te ku 2 kampaña Meta Ads"],
-    ],
-    packageNote: "Fotos, stories i diseñonan inkluí ta varia segun sektór. Presupuesto di anunsio ta aparte. Promé ku nos kuminsá, bo ta risibí e detaye eksakto.",
+    fullPrices: "Mira e lista kompleto di preis",
     customLabel: "PROYEKTONAN PERSONALISÁ",
     customTitle: "Bo tin mester di un website òf sistema spesífiko?",
     customBody: "Rangonan di preis pa website i reservashon ta mustrá ariba. Menu digital, pedido, integrashon i automashon ta haña kotisashon segun e proyekto. Bo ta haña e preis final promé ku kuminsá.",
@@ -157,8 +136,8 @@ const copy = {
   servicesLabel: string; serviceCta: string; serviceDetails: string; servicesTitle: string; servicesIntro: string; services: string[][];
   portfolioLabel: string; portfolioTitle: string; portfolioIntro: string; portfolioCta: string;
   portfolioBeauty: string; portfolioBeautyText: string; portfolioFood: string; portfolioFoodText: string;
-  packagesLabel: string; packagesTitle: string; packagesIntro: string; month: string; packages: string[][];
-  packageNote: string; customLabel: string; customTitle: string; customBody: string;
+  packagesLabel: string; packagesTitle: string; packagesIntro: string; fullPrices: string;
+  customLabel: string; customTitle: string; customBody: string;
   customPrice: string; customCta: string; contactLabel: string; contactTitle: string; contactBody: string;
 }>
 
@@ -208,6 +187,7 @@ export default function SimpleHome() {
             </article>
           ))}
         </div>
+        <a className="sector-detail-link" href="#individual-services">{t.fullPrices} →</a>
       </section>
 
       <section className="simple-section portfolio-section" id="portfolio">
