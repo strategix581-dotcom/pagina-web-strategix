@@ -3238,3 +3238,31 @@ button {
   .individual-service-row { grid-template-columns: 1fr; gap: 8px; }
   .individual-service-row > span { font-size: 16px; }
 }
+
+.simple-home .simple-hero h1 { font-size: clamp(43px, 5.25vw, 77px); }
+.simple-sector-paths, .client-case-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; }
+.simple-sector-paths a, .client-case-links a { display: inline-flex; align-items: center; min-height: 44px; gap: 7px; color: #decaff; text-decoration: underline; text-underline-offset: .23em; font-size: 15px; font-weight: 650; }
+.simple-sector-paths a:focus-visible, .client-case-links a:focus-visible { outline: 2px solid #decaff; outline-offset: 4px; }
+.client-case-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.client-case { border: 1px solid #382847; border-radius: 12px; padding: clamp(22px, 3vw, 34px); background: #15111c; }
+.client-case h3 { margin: 14px 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.12; }
+.client-case p:not(.eyebrow) { color: #bcb3c4; line-height: 1.55; }
+@media (max-width: 700px) {
+  .simple-home .simple-hero { padding-block: 44px 62px; }
+  .simple-home .simple-hero h1 { font-size: clamp(39px, 9.75vw, 63px); }
+  .client-case-grid { grid-template-columns: 1fr; }
+}
+
+.analytics-choice, .analytics-preferences { position: relative; z-index: 101; background: #171120; color: #f6f3fb; border-bottom: 1px solid #685078; }
+.analytics-inner { width: min(1160px, calc(100% - 36px)); margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding-block: 10px; font-size: 14px; line-height: 1.5; }
+.analytics-copy { flex: 1 1 310px; min-width: 0; }
+.analytics-choice p { margin: 0; }
+.analytics-choice details { margin-top: 4px; }
+.analytics-choice details p { margin-top: 5px; }
+.analytics-choice a, .analytics-choice summary, .analytics-settings { color: #e5d5f6; text-decoration: underline; text-underline-offset: .15em; }
+.analytics-choice summary { cursor: pointer; min-height: 28px; }
+.analytics-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.analytics-controls button { min-height: 44px; border: 1px solid #bd91ff; color: #f6f3fb; border-radius: 7px; padding: 8px 12px; cursor: pointer; }
+.analytics-preferences .analytics-inner { padding-block: 0; }
+.analytics-settings { min-height: 36px; cursor: pointer; font-size: 13px; }
+.analytics-inner :focus-visible { outline: 2px solid #e5d5f6; outline-offset: 3px; }

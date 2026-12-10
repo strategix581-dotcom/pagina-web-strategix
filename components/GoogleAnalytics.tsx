@@ -13,13 +13,46 @@ type AnalyticsWindow = Window & {
   "ga-disable-G-M55SDM9MHK"?: boolean
 }
 
+const privacyCopy = {
+  ES: {
+    label: "Preferencias de privacidad",
+    intro: "Con tu permiso, medimos visitas y clics de contacto con Google Analytics. No personalizamos anuncios.",
+    detailLabel: "Más información",
+    detail: "Usamos estos datos para entender qué páginas ayudan a los visitantes. Vercel también recoge estadísticas sin cookies. No enviamos el contenido de tus mensajes en el evento de contacto. Puedes cambiar tu elección cuando quieras.",
+    google: "Cómo utiliza Google los datos",
+    decline: "Rechazar",
+    accept: "Aceptar analítica",
+    settings: "Preferencias de privacidad",
+  },
+  EN: {
+    label: "Privacy preferences",
+    intro: "With your permission, we measure visits and contact clicks with Google Analytics. We don’t personalize ads.",
+    detailLabel: "More information",
+    detail: "We use this data to understand which pages help visitors. Vercel also collects cookieless statistics. Our contact event does not send your message contents. You can change your choice at any time.",
+    google: "How Google uses data",
+    decline: "Decline",
+    accept: "Accept analytics",
+    settings: "Privacy preferences",
+  },
+  PAP: {
+    label: "Preferensianan di privasidat",
+    intro: "Ku bo pèrmit, nos ta midi bishita i klik pa kontakto ku Google Analytics. Nos no ta personalisá anunsio.",
+    detailLabel: "Mas informashon",
+    detail: "Nos ta usa e datonan aki pa komprondé kua página ta yuda bishitante. Vercel tambe ta kolektá estadístika sin cookie. Nos no ta manda kontenido di bo mensahe. Bo por kambia bo desishon ora ku bo ke.",
+    google: "Kon Google ta usa dato",
+    decline: "Rechasá",
+    accept: "Aseptá analítika",
+    settings: "Preferensianan di privasidat",
+  },
+} as const
+
 export default function GoogleAnalytics() {
   const { language } = useLanguage()
   const [choice, setChoice] = useState<Choice | null>(null)
   const [ready, setReady] = useState(false)
   const [open, setOpen] = useState(false)
   const initialized = useRef(false)
-  const es = language === "ES"
+  const t = privacyCopy[language]
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -85,14 +118,28 @@ export default function GoogleAnalytics() {
 
   return <>
     {choice === "accepted" && <Script src={`https://www.googletagmanager.com/gtag/js?id=${ID}`} strategy="afterInteractive" />}
-    {ready && (choice === null || open) ? <aside className="analytics-choice" aria-label={es ? "Preferencias de privacidad" : "Privacy preferences"}>
-      <strong>{es ? "¿Nos ayudas a mejorar la web?" : "Help us improve our website?"}</strong>
-      <p>{es ? "Con tu permiso, Google Analytics usa cookies para medir visitas y clics de contacto. Puedes rechazarlo o cambiar tu elección cuando quieras. No lo usamos para personalizar anuncios." : "With your permission, Google Analytics uses cookies to measure visits and contact clicks. You can decline or change your choice at any time. We do not use it to personalize ads."}</p>
-      <details><summary>{es ? "Más información" : "More information"}</summary>
-        <p>{es ? "STRATEGIX utiliza estos datos para entender qué páginas ayudan a sus visitantes. Vercel también recoge estadísticas de visitas sin cookies. No enviamos el contenido de tus mensajes en el evento de contacto." : "STRATEGIX uses these data to understand which pages help visitors. Vercel also collects cookieless visit statistics. Our contact event does not send your message contents."} <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{es ? "Cómo utiliza Google los datos" : "How Google uses data"}</a>.</p>
-      </details>
-      <div><button type="button" onClick={() => save("rejected")}>{es ? "Rechazar" : "Decline"}</button><button type="button" onClick={() => save("accepted")}>{es ? "Aceptar analítica" : "Accept analytics"}</button></div>
-    </aside> : ready && <button className="analytics-settings" type="button" onClick={() => setOpen(true)}>{es ? "Privacidad" : "Privacy"}</button>}
-    <style>{`.analytics-choice{position:fixed;bottom:18px;left:18px;z-index:1000;width:min(440px,calc(100vw - 36px));max-height:70vh;overflow:auto;background:#171120;color:#f6f3fb;border:1px solid #685078;border-radius:14px;padding:20px;box-shadow:0 8px 32px #0008;font:14px/1.5 Arial,sans-serif}.analytics-choice p{margin:10px 0}.analytics-choice strong{font-size:17px}.analytics-choice a{color:#d4b5ff;text-decoration:underline}.analytics-choice summary{cursor:pointer}.analytics-choice div{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}.analytics-choice button{border:1px solid #bd91ff;background:transparent;color:#f6f3fb;border-radius:7px;padding:10px 15px;cursor:pointer}.analytics-choice button:last-child{background:#bd91ff;color:#110c1c}.analytics-settings{position:fixed;bottom:10px;left:12px;z-index:900;border:1px solid #685078;background:#171120;color:#e5d5f6;border-radius:5px;font:12px Arial,sans-serif;padding:6px 10px;cursor:pointer}`}</style>
+    {ready && (choice === null || open) ? (
+      <aside id="analytics-preferences" className="analytics-choice" aria-label={t.label}>
+        <div className="analytics-inner">
+          <div className="analytics-copy">
+            <p>{t.intro}</p>
+            <details>
+              <summary>{t.detailLabel}</summary>
+              <p>{t.detail} <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{t.google}</a>.</p>
+            </details>
+          </div>
+          <div className="analytics-controls">
+            <button type="button" onClick={() => save("rejected")}>{t.decline}</button>
+            <button type="button" onClick={() => save("accepted")}>{t.accept}</button>
+          </div>
+        </div>
+      </aside>
+    ) : ready && (
+      <div className="analytics-preferences">
+        <div className="analytics-inner">
+          <button className="analytics-settings" type="button" onClick={() => setOpen(true)}>{t.settings}</button>
+        </div>
+      </div>
+    )}
   </>
 }

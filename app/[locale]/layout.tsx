@@ -34,9 +34,9 @@ export default async function RootLayout({
     <html lang={locale} className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <LanguageProvider language={locale.toUpperCase() as Language}>
+          <GoogleAnalytics />
           {children}
           <Footer />
-          <GoogleAnalytics />
         </LanguageProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",

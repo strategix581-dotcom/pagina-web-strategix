@@ -6,15 +6,18 @@ import Image from "next/image"
 import { useLanguage } from "@/components/LanguageProvider"
 import PackageComparison from "@/components/PackageComparison"
 import IndividualServices from "@/components/IndividualServices"
+import ClientCases from "@/components/ClientCases"
 
 type Language = "ES" | "EN" | "PAP"
 
 const copy = {
   ES: {
     kicker: "MARKETING Y SOLUCIONES DIGITALES · CURAÇAO",
-    title: "Haz que te encuentren, te elijan y reserven contigo.",
-    intro: "Contenido, redes y herramientas digitales para que tu negocio crezca. Mira los precios y elige por dónde empezar.",
+    title: "Contenido y marketing para restaurantes y negocios de belleza en Curaçao.",
+    intro: "Creamos Reels, fotografía, campañas y sitios con reservas para que más personas conozcan tu negocio y sepan cómo reservar.",
     seePrices: "Ver servicios y precios",
+    restaurantPath: "Tengo un restaurante",
+    beautyPath: "Tengo un negocio de belleza",
     talk: "Hablar por WhatsApp",
     servicesLabel: "ELIGE LO QUE NECESITAS",
     serviceCta: "Consultar servicio",
@@ -57,9 +60,11 @@ const copy = {
   },
   EN: {
     kicker: "MARKETING & DIGITAL SOLUTIONS · CURAÇAO",
-    title: "Help customers find you, choose you and book with you.",
-    intro: "Content, social media and digital tools to help your business grow. See the prices and choose where to start.",
+    title: "Content and marketing for restaurants and beauty businesses in Curaçao.",
+    intro: "We create Reels, photography, campaigns and booking websites so more people can discover your business and know how to book.",
     seePrices: "See services and prices",
+    restaurantPath: "I run a restaurant",
+    beautyPath: "I run a beauty business",
     talk: "Chat on WhatsApp",
     servicesLabel: "CHOOSE WHAT YOU NEED",
     serviceCta: "Ask about this service",
@@ -102,9 +107,11 @@ const copy = {
   },
   PAP: {
     kicker: "MARKETING I SOLUSHON DIGITAL · KÒRSOU",
-    title: "Yuda kliente haña bo, skohe bo i reservá serka bo.",
-    intro: "Kontenido, rednan sosial i herramientanan digital pa yuda bo negoshi krese. Mira e preisnan i skohe unda pa kuminsá.",
+    title: "Kontenido i marketing pa restorant i negoshi di bellesa na Kòrsou.",
+    intro: "Nos ta traha Reels, potrèt, kampaña i website ku reservashon pa mas hende konosé bo negoshi i sa kon pa reservá.",
     seePrices: "Mira servisionan i preisnan",
+    restaurantPath: "Mi tin un restorant",
+    beautyPath: "Mi tin un negoshi di bellesa",
     talk: "Papía via WhatsApp",
     servicesLabel: "SKOHE LOKE BO TIN MESTER",
     serviceCta: "Pidi informashon",
@@ -146,7 +153,7 @@ const copy = {
     contactBody: "Den un kòmbersashon kortiku nos ta haña e servisio òf pakete adekuá i manda bo un proposishon kla.",
   },
 } satisfies Record<Language, {
-  kicker: string; title: string; intro: string; seePrices: string; talk: string;
+  kicker: string; title: string; intro: string; seePrices: string; talk: string; restaurantPath: string; beautyPath: string;
   servicesLabel: string; serviceCta: string; serviceDetails: string; servicesTitle: string; servicesIntro: string; services: string[][];
   portfolioLabel: string; portfolioTitle: string; portfolioIntro: string; portfolioCta: string;
   portfolioBeauty: string; portfolioBeautyText: string; portfolioFood: string; portfolioFoodText: string;
@@ -175,8 +182,12 @@ export default function SimpleHome() {
           <h1>{t.title}</h1>
           <p>{t.intro}</p>
           <div className="simple-actions">
-            <a className="button-primary" href="#individual-services">{t.seePrices} <span aria-hidden="true">↘</span></a>
+            <a className="button-primary" href="#services">{t.seePrices} <span aria-hidden="true">↘</span></a>
             <a className="button-secondary" href={whatsapp} target="_blank" rel="noopener noreferrer">{t.talk} <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="simple-sector-paths">
+            <a href={localizedPath("/restaurants", language)}>{t.restaurantPath} <span aria-hidden="true">↗</span></a>
+            <a href={localizedPath("/beauty", language)}>{t.beautyPath} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -224,6 +235,8 @@ export default function SimpleHome() {
           </div>
         </div>
       </section>
+
+      <ClientCases language={language} />
 
       <IndividualServices language={language} />
 

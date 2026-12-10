@@ -124,7 +124,7 @@ export default function Navbar() {
         {/* NAVIGATION */}
 
         <div className="nav-links">
-          <Link href={localizedPath("/#individual-services", language)}>
+          <Link href={localizedPath("/#services", language)}>
             {t.work}
           </Link>
 
