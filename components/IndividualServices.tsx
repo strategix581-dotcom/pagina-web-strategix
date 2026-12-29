@@ -12,6 +12,7 @@ const copy = {
     cta: "Consultar este servicio",
     full: "Ver todos los servicios y precios",
     month: "/ mes",
+    droneNote: "La sesión depende del clima, la ubicación y las autorizaciones aplicables. Las ubicaciones adicionales se cotizan aparte.",
     note: "El precio final depende del alcance. La pauta, el alojamiento web, las licencias y los extras se cotizan por separado; los impuestos aplicables se indican en la propuesta. Los acuerdos vigentes se mantienen.",
   },
   EN: {
@@ -21,6 +22,7 @@ const copy = {
     cta: "Ask about this service",
     full: "See all services and prices",
     month: "/ month",
+    droneNote: "Sessions depend on weather, location and applicable authorizations. Additional locations are quoted separately.",
     note: "Final pricing depends on scope. Ad spend, hosting, licenses and extras are quoted separately; applicable taxes are shown in the proposal. Existing agreements stay in place.",
   },
   PAP: {
@@ -30,13 +32,14 @@ const copy = {
     cta: "Pidi informashon",
     full: "Mira tur servisio i preis",
     month: "/ luna",
+    droneNote: "E seshon ta dependé di klima, lokalidat i outorisashonnan aplikabel. Lokalidat adishonal ta wordu kotisá aparte.",
     note: "E preis final ta dependé di e trabou. Presupuesto di anunsio, hosting, lisensia i ekstranan ta aparte; e proposishon ta indiká impuesto aplikabel. Palabranan eksistente ta keda na vigor.",
   },
 } as const
 
 export default function IndividualServices({ language, mode = "home" }: { language: Language; mode?: "home" | "industry" }) {
   const t = copy[language]
-  const groups = mode === "industry" ? serviceCatalog.slice(0, 2) : serviceCatalog
+  const groups = mode === "industry" ? serviceCatalog.filter(group => ["photo", "video", "drone"].includes(group.id)) : serviceCatalog
   const content = (
     <div className="individual-services-content">
       <div className="individual-services-heading">
@@ -60,10 +63,11 @@ export default function IndividualServices({ language, mode = "home" }: { langua
               <a className="price-service-cta" href={whatsapp + "?text=" + encodeURIComponent(serviceMessage(language, title))} target="_blank" rel="noopener noreferrer">{t.cta} ↗</a>
             </>
           )
-          return group.id === "photo" || group.id === "video" ? (
+          return ["photo", "video", "drone"].includes(group.id) ? (
             <article className="individual-service-group" key={group.id}>
               <div className="individual-service-group-heading"><h3>{title}</h3></div>
               {items}
+              {group.id === "drone" && <p className="individual-services-note">{t.droneNote}</p>}
             </article>
           ) : (
             <details className="individual-service-group price-disclosure" key={group.id}>

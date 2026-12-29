@@ -39,6 +39,12 @@ export const serviceCatalog: Group[] = [
     {"min": 100, "names": {"ES": "Guion para reel", "EN": "Reel script", "PAP": "Guion pa reel"}, "from": true, "details": {"ES": "Guion como servicio individual", "EN": "Standalone script service", "PAP": "Guion komo servisio individual"}},
     {"min": 45, "names": {"ES": "Adaptación de video", "EN": "Video adaptation", "PAP": "Adaptashon di video"}, "from": true, "details": {"ES": "Versión, subtítulos o formato sobre un video aprobado", "EN": "Alternate version, captions or format using an approved video", "PAP": "Vershon, subtítulo òf formato di un video aprobá"}},
   ] },
+  { id: "drone", titles: { ES: "Fotografía y video con dron", EN: "Drone photography and video", PAP: "Fotografia i video ku dron" }, items: [
+    { min: 350, from: true, names: { ES: "Fotografía aérea", EN: "Aerial photography", PAP: "Fotografia aéreo" }, details: { ES: "Una ubicación · 8 fotos editadas", EN: "One location · 8 edited photos", PAP: "Un lokalidat · 8 potrèt editá" } },
+    { min: 450, from: true, names: { ES: "Tomas de video aéreo", EN: "Aerial video footage", PAP: "Tomanan di video aéreo" }, details: { ES: "Una ubicación · 6–10 clips seleccionados, sin montaje", EN: "One location · 6–10 selected clips, no finished edit", PAP: "Un lokalidat · 6–10 clip selektá, sin montahé" } },
+    { min: 650, from: true, names: { ES: "Foto y video aéreo", EN: "Aerial photo and video", PAP: "Potrèt i video aéreo" }, details: { ES: "Una ubicación · 10 fotos editadas y 8–12 clips seleccionados", EN: "One location · 10 edited photos and 8–12 selected clips", PAP: "Un lokalidat · 10 potrèt editá i 8–12 clip selektá" } },
+    { min: 850, from: true, names: { ES: "Foto y reel aéreo", EN: "Aerial photo and reel", PAP: "Potrèt i reel aéreo" }, details: { ES: "Una ubicación · 10 fotos editadas y un reel vertical de 20–35 segundos", EN: "One location · 10 edited photos and one 20–35 second vertical reel", PAP: "Un lokalidat · 10 potrèt editá i un reel vertikal di 20–35 sekònde" } },
+  ] },
   { id: "design", titles: {"ES": "Diseño gráfico", "EN": "Graphic design", "PAP": "Diseño gráfiko"}, items: [
     {"min": 100, "names": {"ES": "Flyer en Photoshop", "EN": "Photoshop flyer", "PAP": "Flyer den Photoshop"}, "from": true},
     {"min": 35, "names": {"ES": "Adaptación de diseño", "EN": "Design resize", "PAP": "Adaptashon di diseño"}, "from": true, "details": {"ES": "Un formato adicional", "EN": "One additional format", "PAP": "Un formato adishonal"}},
