@@ -45,7 +45,7 @@ export default async function RootLayout({
           name: "Strategix",
           alternateName: "strategix growth",
           url: "https://strategixcuracao.com",
-          logo: "https://strategixcuracao.com/logo-strategix.png",
+          logo: "https://strategixcuracao.com/strategix-cine.svg",
           telephone: "+59996931075",
           areaServed: "Curaçao",
           sameAs: ["https://www.instagram.com/strategix_growth/", "https://www.facebook.com/profile.php?id=61556893602074"],

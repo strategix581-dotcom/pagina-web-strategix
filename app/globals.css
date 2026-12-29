@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #08070b;
-  --foreground: #f5f2ed;
+  --background: #100d1b;
+  --foreground: #faf9ff;
   --muted: #aaa5ae;
   --soft: #77727d;
   --line: rgba(255, 255, 255, 0.12);
   --line-strong: rgba(255, 255, 255, 0.22);
-  --purple: #8f55ff;
-  --purple-soft: rgba(143, 85, 255, 0.22);
+  --purple: #b774f7;
+  --purple-soft: rgba(183, 116, 247, 0.22);
   --card: rgba(255, 255, 255, 0.035);
 }
 
@@ -3094,18 +3094,18 @@ button {
 /* Concise Strategix home */
 .simple-home { overflow: clip; }
 .simple-home .page-shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-.simple-home .eyebrow { color: #ad84ff; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+.simple-home .eyebrow { color: #c46ff0; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
 .simple-hero { min-height: 560px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, .6fr); gap: 40px; align-items: center; padding-block: 92px 110px; }
 .simple-hero h1 { max-width: 860px; margin: 22px 0 24px; font-size: clamp(48px, 6.4vw, 94px); line-height: .99; letter-spacing: -.07em; font-weight: 600; }
 .simple-hero-copy > p { max-width: 640px; color: #bbb5c2; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.55; }
 .simple-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .simple-home .button-primary, .simple-home .button-secondary { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 16px; padding: 0 22px; border-radius: 7px; font-size: 14px; font-weight: 700; }
-.simple-home .button-primary { color: #130a20; background: #b18cff; }
+.simple-home .button-primary { color: #130a20; background: #b774f7; }
 .simple-home .button-primary:hover { background: #c9b0ff; }
 .simple-home .button-secondary { border: 1px solid #675b74; color: #f3edf9; }
-.simple-home .button-secondary:hover { border-color: #b18cff; }
-.hero-mark { width: min(100%, 280px); aspect-ratio: 1; justify-self: end; display: grid; place-items: center; position: relative; border: 1px solid rgba(177,140,255,.45); border-radius: 50%; color: #b18cff; box-shadow: 0 0 100px rgba(143,85,255,.15), inset 0 0 75px rgba(143,85,255,.08); }
-.shutter-icon { width: 64%; height: 64%; margin-top: -16px; color: #b18cff; filter: drop-shadow(0 0 22px rgba(177,140,255,.18)); }
+.simple-home .button-secondary:hover { border-color: #b774f7; }
+.hero-mark { width: min(100%, 280px); aspect-ratio: 1; justify-self: end; display: grid; place-items: center; position: relative; border: 1px solid rgba(177,140,255,.45); border-radius: 50%; color: #b774f7; box-shadow: 0 0 100px rgba(143,85,255,.15), inset 0 0 75px rgba(143,85,255,.08); }
+.shutter-icon { width: 64%; height: 64%; margin-top: -16px; color: #b774f7; filter: drop-shadow(0 0 22px rgba(177,140,255,.18)); }
 .hero-mark small { position: absolute; bottom: 30px; font-size: 10px; letter-spacing: .2em; }
 .simple-section { padding-block: 78px 86px; }
 .section-heading { max-width: 670px; margin-bottom: 32px; }
@@ -3123,7 +3123,7 @@ button {
 .package-card h3 { margin: 0 0 12px; font-size: 21px; }
 .package-description { min-height: 54px; margin: 0; color: #b0a8b8; font-size: 14px; line-height: 1.45; }
 .package-price { display: flex; align-items: baseline; gap: 5px; padding: 20px 0; margin: 17px 0; border-block: 1px solid #46384f; white-space: nowrap; }
-.package-price span { color: #b18cff; font-size: 12px; font-weight: 800; }
+.package-price span { color: #b774f7; font-size: 12px; font-weight: 800; }
 .package-price strong { font-size: 36px; letter-spacing: -.05em; }
 .package-price small { color: #a9a0ae; font-size: 12px; }
 .package-details { color: #ddd5e5; font-size: 14px; line-height: 1.6; }
@@ -3155,14 +3155,14 @@ button {
 
 .sector-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .sector-tabs button { min-height: 43px; padding: 0 18px; border: 1px solid #5c4b69; border-radius: 7px; background: #201929; color: #ddd4e5; cursor: pointer; font-weight: 700; }
-.sector-tabs button:hover, .sector-tabs button:focus-visible { border-color: #b18cff; }
-.sector-tabs button.active { background: #b18cff; color: #170d26; border-color: #b18cff; }
+.sector-tabs button:hover, .sector-tabs button:focus-visible { border-color: #b774f7; }
+.sector-tabs button.active { background: #b774f7; color: #170d26; border-color: #b774f7; }
 .sector-intro { margin: 0 0 24px; color: #b9afc4; font-size: 14px; line-height: 1.5; }
 .simple-home .package-card { min-height: 510px; }
 .simple-home .package-price { margin: 8px 0 18px; }
 .package-inclusions { margin: 0; padding: 0; list-style: none; color: #ddd5e5; font-size: 13px; line-height: 1.45; }
 .package-inclusions li { position: relative; padding: 7px 0 7px 17px; border-bottom: 1px solid rgba(255,255,255,.08); }
-.package-inclusions li::before { content: '✓'; position: absolute; left: 0; color: #b18cff; font-weight: 700; }
+.package-inclusions li::before { content: '✓'; position: absolute; left: 0; color: #b774f7; font-weight: 700; }
 @media (max-width: 700px) { .sector-tabs { display: grid; grid-template-columns: 1fr; } .sector-tabs button { text-align: left; } .simple-home .package-card { min-height: auto; } }
 
 .simple-home .simple-hero { grid-template-columns: minmax(0, 1.35fr) minmax(280px, .75fr); gap: 16px; }
@@ -3202,7 +3202,7 @@ button {
 .portfolio-entry-copy p { max-width: 390px; margin: 0 0 20px; color: rgba(255,255,255,.72); font-size: 14px; line-height: 1.5; }
 .portfolio-entry-copy strong { color: #e3d4ff; font-size: 13px; }
 .portfolio-entry:hover img { transform: scale(1.035); filter: saturate(1.06) contrast(1.03); }
-.portfolio-entry:focus-visible { outline: 2px solid #b18cff; outline-offset: 4px; }
+.portfolio-entry:focus-visible { outline: 2px solid #b774f7; outline-offset: 4px; }
 .individual-services-heading { max-width: 780px; margin-bottom: 38px; }
 .individual-services-heading h2 { margin: 16px 0 15px; font-size: clamp(36px, 4.8vw, 64px); line-height: 1; letter-spacing: -.055em; font-weight: 600; }
 .individual-services-heading > p { max-width: 690px; margin: 0; color: #aaa3b2; font-size: 16px; line-height: 1.65; }

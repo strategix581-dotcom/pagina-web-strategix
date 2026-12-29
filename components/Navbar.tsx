@@ -107,10 +107,10 @@ export default function Navbar() {
         aria-label="Strategix home"
       >
         <Image
-          src="/logo-strategix.png"
+          src="/strategix-cine.svg"
           alt="Strategix"
           width={260}
-          height={111}
+          height={76}
           priority
           className="strategix-logo"
         />
